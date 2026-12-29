@@ -1,0 +1,28 @@
+/* ============================================================================
+   Continuous Curvature (Squircle) Tokens & Mixin
+   Uses native CSS `corner-shape` (Chromium 139+) with `-electron-corner-smoothing`
+   fallback for Electron 36-38. Pattern adapted from AnuPpuccin.
+   ============================================================================ */
+
+:root {
+  --vg-corner-shape: squircle;
+  --vg-corner-smoothing: 60%;
+}
+
+body.vg-corner-squircle-soft {
+  --vg-corner-shape: superellipse(1.8);
+  --vg-corner-smoothing: 80%;
+}
+
+body.vg-corner-round {
+  --vg-corner-shape: round;
+  --vg-corner-smoothing: 0%;
+}
+
+@mixin vg-squircle {
+  -electron-corner-smoothing: var(--vg-corner-smoothing, 60%);
+
+  @supports (corner-shape: squircle) {
+    corner-shape: var(--vg-corner-shape, squircle);
+  }
+}

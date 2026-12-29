@@ -1,0 +1,13 @@
+/* --------------------------------------------------------------------------
+   Blockquotes — Impasto Accent Bar & Warm Tinted Surface
+   -------------------------------------------------------------------------- */
+@use "../Core/squircle" as *;
+
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--blockquote-border-color) !important;
+  border-radius: 0 10px 10px 0;
+  @include vg-squircle;
+  padding: 0.72em 1.15em !important;
+  background-color: var(--blockquote-background-color);
+  color: var(--blockquote-color);
+}

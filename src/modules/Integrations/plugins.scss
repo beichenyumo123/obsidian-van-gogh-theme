@@ -1,0 +1,28 @@
+/* --------------------------------------------------------------------------
+   Third-Party Plugin Compatibility
+   - Notebook Navigator glass transparency
+   - Style Settings section spacing polish
+   - Dataview subtle refinements
+   -------------------------------------------------------------------------- */
+.nn-split-container,
+.nn-navigation-pane,
+.nn-list-pane,
+.nn-calendar-pane,
+.nn-scroller,
+.nn-pane-header {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Style Settings panel polish */
+.style-settings-heading[data-level="2"] {
+  margin-top: 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 6px;
+}
+
+/* Dataview inline counts & subtle table wrapper harmony */
+.dataview.small-text {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}

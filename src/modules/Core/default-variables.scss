@@ -1,0 +1,107 @@
+/* --------------------------------------------------------------------------
+   Shared Geometry, Typography Defaults & Apple-Design Motion Tokens
+   Note: User-adjustable Style Settings variables live on `:root` (NOT `body`)
+   so Style Settings inline overrides injected on `body` always win cleanly
+   regardless of stylesheet load order.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Oil-painting backdrop & floating card geometry */
+  --vg-bg-opacity: 0.96;
+  --vg-card-gap: 8px;
+  --vg-card-radius: 14px;
+  --vg-blur-sidebar: 12px;
+  --vg-blur-editor: 6px;
+  --vg-fade-center-width: 54%;
+  --vg-fade-transition-width: 18%;
+  --vg-sidebar-alpha-dark: 0.56;
+  --vg-sidebar-alpha-light: 0.62;
+  --vg-core-alpha-dark: 0.91;
+  --vg-core-alpha-light: 0.92;
+  --vg-margin-alpha-dark: 0.48;
+  --vg-margin-alpha-light: 0.54;
+
+  /* Typography — optical sizing, inverse leading & customizable rhythm */
+  --line-height-normal: 1.72;
+  --line-height-tight: 1.44;
+  --p-spacing: 1.0em;
+  --heading-spacing: 1.8em;
+  --vg-heading-margin-top: 22px;
+  --vg-heading-margin-bottom: 8px;
+
+  --h1-size: 1.72em;
+  --h2-size: 1.40em;
+  --h3-size: 1.20em;
+  --h4-size: 1.08em;
+  --h5-size: 1.00em;
+  --h6-size: 0.94em;
+
+  --h1-weight: 650;
+  --h2-weight: 620;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+
+  --h1-line-height: 1.18;
+  --h2-line-height: 1.24;
+  --h3-line-height: 1.30;
+  --h4-line-height: 1.35;
+  --h5-line-height: 1.40;
+  --h6-line-height: 1.42;
+
+  /* Callout defaults */
+  --callout-radius: 12px;
+  --vg-callout-border-width: 1px;
+  --vg-callout-border-opacity: 0.22;
+  --vg-callout-fold-position: 0;
+  --vg-callout-card-border-enabled: 0;
+
+  /* Table defaults */
+  --vg-table-radius: 10px;
+  --vg-table-border-width: 1px;
+  --vg-table-padding-y: 8px;
+  --vg-table-padding-x: 14px;
+  --vg-table-width-pct: 100%;
+  --vg-table-align-th: left;
+  --vg-table-align-td: left;
+  --vg-table-header-font-size: 0.88em;
+  --vg-table-header-font-weight: 600;
+  --vg-table-header-letter-spacing: 0.03em;
+
+  /* Apple-Design fluid motion tokens */
+  --vg-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --vg-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --vg-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --vg-anim-superfast: 100ms;
+  --vg-anim-fast: 150ms;
+  --vg-anim-normal: 220ms;
+  --vg-anim-gentle: 320ms;
+}
+
+body {
+  /* Core UI radii (non-Style-Settings geometry) */
+  --radius-s: 6px;
+  --radius-m: 9px;
+  --radius-l: 12px;
+  --radius-xl: 14px;
+  --button-radius: 8px;
+  --input-radius: 8px;
+  --tab-radius: 8px;
+  --tab-radius-active: 8px;
+  --nav-item-radius: 8px;
+  --tag-radius: 999px;
+  --checkbox-radius: 4px;
+  --code-radius: 10px;
+
+  --border-width: 0px;
+  --divider-width: 0px;
+  --tab-outline-width: 0px;
+  --header-height: 40px;
+
+  --anim-duration-superfast: 100ms;
+  --anim-duration-fast: 160ms;
+  --anim-duration-moderate: 220ms;
+
+  /* Computed table cell padding */
+  --vg-table-cell-padding: var(--vg-table-padding-y, 8px) var(--vg-table-padding-x, 14px);
+}

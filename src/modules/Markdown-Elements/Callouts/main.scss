@@ -1,0 +1,74 @@
+/* --------------------------------------------------------------------------
+   Callouts — Base Chrome, Fold Position, Concentric Nesting & Revert Guard
+   Pattern adapted from AnuPpuccin Callouts/main.scss.
+   -------------------------------------------------------------------------- */
+@use "../../Core/squircle" as *;
+
+.callout:not([data-callout-metadata*="revert"]) {
+  --callout-blend-mode: normal;
+  --vg-callout-resolved-color: rgb(var(--callout-color));
+  border-radius: var(--vg-callout-radius, var(--callout-radius, 12px));
+  @include vg-squircle;
+
+  > .callout-title > .callout-title-inner {
+    flex-grow: var(--vg-callout-fold-position, 0);
+    color: var(--text-normal);
+    font-weight: 600;
+  }
+
+  .callout-title {
+    --bold-color: currentColor;
+    --italic-color: currentColor;
+    align-items: center;
+  }
+
+  .callout-fold {
+    opacity: 0.62;
+    transition: opacity 150ms ease, transform var(--vg-anim-normal) var(--vg-ease-spring);
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+/* Nested callouts use a tighter concentric radius so corners never collide */
+.callout .callout {
+  --vg-callout-radius: max(0px, calc(var(--callout-radius, 12px) / 1.5));
+}
+
+/* Revert tag restores vanilla Obsidian padding */
+.callout[data-callout-metadata*="revert"] {
+  --callout-padding: var(--size-4-3) var(--size-4-3) var(--size-4-3) var(--size-4-6);
+  --callout-title-padding: 0;
+  --callout-content-padding: 0;
+}
+
+/* Crisp inner content spacing */
+.callout-content > {
+  p,
+  ul,
+  ol {
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-top: 0.4em;
+    margin-bottom: 0.3em;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+}

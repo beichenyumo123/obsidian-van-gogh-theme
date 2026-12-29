@@ -1,0 +1,67 @@
+/* --------------------------------------------------------------------------
+   Callout Style: Minimal Float (极简微浮雕风)
+   Translucent tinted surface, hairline border & rounded icon pill badge.
+   Adapted from AnuPpuccin Callouts/styles/minimal-float.scss.
+   -------------------------------------------------------------------------- */
+@use "../../../Core/squircle" as *;
+
+body.vg-callout-minimal-float .callout:not(
+  [data-callout-metadata*="revert"],
+  [data-callout-metadata*="card"],
+  [data-callout-metadata*="floating-card"],
+  [data-callout-metadata*="sleek"],
+  [data-callout-metadata*="block"],
+  [data-callout-metadata*="flat"],
+  [data-callout="blank-container"],
+  [data-callout="multi-column"]
+),
+.callout[data-callout-metadata*="minimal-float"]:not([data-callout-metadata*="revert"]),
+.callout[data-callout-metadata*="anp-minimal-float"]:not([data-callout-metadata*="revert"]) {
+  --callout-padding: 0;
+  border: var(--vg-callout-border-width, 1px) solid var(--vg-callout-border-color);
+  border-radius: var(--vg-callout-radius, var(--callout-radius, 12px));
+  @include vg-squircle;
+  background-color: color-mix(in srgb, rgb(var(--callout-color)) 5.5%, transparent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.035);
+  overflow: hidden;
+
+  > .callout-title {
+    background-color: transparent;
+    padding: 10px 14px 6px 14px;
+    border-bottom: none;
+
+    .callout-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: min(6px, max(0px, var(--vg-callout-radius, var(--callout-radius, 6px))));
+      @include vg-squircle;
+      background-color: color-mix(in srgb, rgb(var(--callout-color)) 13%, transparent);
+      color: rgb(var(--callout-color));
+      margin-right: 8px;
+      flex-shrink: 0;
+
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    .callout-title-inner {
+      font-weight: 600;
+      color: var(--text-normal);
+    }
+  }
+
+  > .callout-content {
+    padding: 2px 14px 12px 14px;
+    background-color: transparent;
+  }
+
+  .list-collapse-indicator {
+    margin-left: -35px;
+    padding-right: 3px;
+  }
+}

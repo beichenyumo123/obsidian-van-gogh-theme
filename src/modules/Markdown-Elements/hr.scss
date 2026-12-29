@@ -1,0 +1,36 @@
+/* --------------------------------------------------------------------------
+   Horizontal Rule — Fading Brushstroke & Centered Star/Ochre Dot
+   -------------------------------------------------------------------------- */
+body:not(.vg-disable-brush-rules) .markdown-rendered hr,
+body:not(.vg-disable-brush-rules) .cm-line.hr hr {
+  position: relative;
+  border: none !important;
+  height: 1px !important;
+  margin: 1.5em 0 !important;
+  overflow: visible !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--vg-hr-line) 24%,
+    var(--vg-hr-line) calc(50% - 8px),
+    transparent calc(50% - 8px),
+    transparent calc(50% + 8px),
+    var(--vg-hr-line) calc(50% + 8px),
+    var(--vg-hr-line) 76%,
+    transparent 100%
+  ) !important;
+}
+
+body:not(.vg-disable-brush-rules) .markdown-rendered hr::after,
+body:not(.vg-disable-brush-rules) .cm-line.hr hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--vg-brush-accent);
+  pointer-events: none;
+}

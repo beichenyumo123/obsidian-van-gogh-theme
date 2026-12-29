@@ -1,0 +1,211 @@
+/* --------------------------------------------------------------------------
+   Floating Card Layout (卡片式布局) + Tinted Frosted Sidebars (浸染毛玻璃)
+   Continuous curvature (Squircle) + layered rim & ambient shadows.
+   -------------------------------------------------------------------------- */
+@use "../Core/squircle" as *;
+
+body:not(.is-phone) .workspace {
+  padding: var(--vg-card-gap, 8px) !important;
+  gap: var(--vg-card-gap, 8px) !important;
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split,
+.workspace-split.mod-root,
+.workspace-split.mod-horizontal {
+  gap: var(--vg-card-gap, 8px) !important;
+  padding: 0 !important;
+}
+
+.workspace-tabs {
+  position: relative;
+  border-radius: var(--vg-card-radius, 14px) !important;
+  @include vg-squircle;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+/* --- Left & Right Sidebars: Tinted Translucent Frosted Glass (浸染) --- */
+.workspace-split.mod-left-split .workspace-tabs,
+.workspace-split.mod-right-split .workspace-tabs {
+  background-color: var(--vg-sidebar-glass) !important;
+  backdrop-filter: blur(var(--vg-blur-sidebar, 16px)) saturate(1.22);
+  -webkit-backdrop-filter: blur(var(--vg-blur-sidebar, 16px)) saturate(1.22);
+  box-shadow: var(--vg-card-rim), var(--vg-card-shadow) !important;
+}
+
+/* Ribbon floats lightly with subtle glass when visible */
+.workspace-ribbon:not(.is-collapsed) {
+  margin: var(--vg-card-gap, 8px) 0 var(--vg-card-gap, 8px) var(--vg-card-gap, 8px);
+  border-radius: var(--vg-card-radius, 14px);
+  @include vg-squircle;
+  background-color: var(--vg-sidebar-glass) !important;
+  backdrop-filter: blur(var(--vg-blur-sidebar, 16px)) saturate(1.18);
+  -webkit-backdrop-filter: blur(var(--vg-blur-sidebar, 16px)) saturate(1.18);
+  box-shadow: var(--vg-card-rim), var(--vg-card-shadow);
+}
+
+/* Subtle header bar inside sidebar cards */
+.workspace-split.mod-left-split .workspace-tab-header-container,
+.workspace-split.mod-right-split .workspace-tab-header-container {
+  background-color: var(--vg-header-tint) !important;
+  border-bottom: none !important;
+  box-shadow: inset 0 -1px 0 var(--background-modifier-border);
+}
+
+/* --- Center Reading / Editing Card ---
+   Default mode: 边缘渐透 (Edge Fade, modeled after AgyTheme)
+   Dense velvety center column protects readability while left & right margins
+   smoothly fade open so the oil painting glows along both flanks. */
+.workspace-split.mod-root .workspace-tabs {
+  --vg-half-center: calc(var(--vg-fade-center-width, 54%) / 2);
+  --vg-fade-end: calc(var(--vg-half-center) + var(--vg-fade-transition-width, 18%));
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    var(--vg-editor-margin-glass) 0%,
+    var(--vg-editor-margin-glass) max(0%, calc(50% - var(--vg-fade-end))),
+    var(--vg-editor-glass) max(0%, calc(50% - var(--vg-half-center))),
+    var(--vg-editor-glass) min(100%, calc(50% + var(--vg-half-center))),
+    var(--vg-editor-margin-glass) min(100%, calc(50% + var(--vg-fade-end))),
+    var(--vg-editor-margin-glass) 100%
+  ) !important;
+  backdrop-filter: blur(var(--vg-blur-editor, 6px)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--vg-blur-editor, 6px)) saturate(1.12);
+  box-shadow: var(--vg-card-rim), var(--vg-editor-shadow) !important;
+}
+
+/* Mode: 全区模糊 (uniform frosted velvet card) */
+body.vg-bg-mode-frosted .workspace-split.mod-root .workspace-tabs {
+  background: var(--vg-editor-glass) !important;
+}
+
+/* Mode: 通透沉浸 (lower uniform alpha letting brushwork breathe across the pane) */
+body.vg-bg-mode-immersive .workspace-split.mod-root .workspace-tabs {
+  background: rgba(var(--vg-editor-rgb), 0.64) !important;
+}
+
+/* Mode: 关闭 (solid calm card, zero background bleed) */
+body.vg-bg-mode-off .workspace-split.mod-root .workspace-tabs {
+  background: var(--background-primary) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Optional flicker-free / low-power mode: drop live blur while preserving Edge Fade gradient */
+body.vg-disable-editor-blur .workspace-split.mod-root .workspace-tabs {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Hint dedicated scroll layers for smoother fast scrolling without breaking fixed positioning */
+.workspace-split.mod-root .cm-scroller,
+.workspace-split.mod-root .markdown-preview-view {
+  will-change: scroll-position;
+}
+
+/* Stronger ambient shadows toggle (inspired by AnuPpuccin anp-card-shadows) */
+body.vg-card-shadows-strong {
+  .workspace-split.mod-left-split .workspace-tabs,
+  .workspace-split.mod-right-split .workspace-tabs,
+  .workspace-split.mod-root .workspace-tabs,
+  .workspace-ribbon:not(.is-collapsed) {
+    box-shadow: var(--vg-card-rim), var(--vg-card-shadow-strong) !important;
+  }
+}
+
+/* Stacked tabs keep clean concentric edge geometry */
+.workspace .workspace-tabs.mod-stacked {
+  .workspace-tab-container .workspace-tab-header {
+    border-radius: var(--vg-card-radius, 14px) 0 0 var(--vg-card-radius, 14px) !important;
+    border-right: 1px dashed var(--background-modifier-border) !important;
+    background-color: var(--vg-header-tint);
+  }
+
+  .workspace-leaf {
+    border-radius: 0 var(--vg-card-radius, 14px) var(--vg-card-radius, 14px) 0;
+    @include vg-squircle;
+  }
+}
+
+/* Integrated tab header & view breadcrumb inside center card */
+.workspace-split.mod-root .workspace-tab-header-container {
+  position: relative;
+  background-color: var(--vg-header-tint) !important;
+  border-bottom: none !important;
+  box-shadow: inset 0 -1px 0 var(--background-modifier-border);
+}
+
+.workspace-split.mod-root .view-header {
+  background-color: transparent !important;
+  border-bottom: none !important;
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--background-modifier-border) 60%, transparent);
+}
+
+/* Empty tab: direct-child combinator avoids re-evaluating :has() on CM6 scroll mutations */
+body:not(.vg-hide-art) .workspace-split.mod-root .workspace-tabs:has(> .workspace-tab-container > .workspace-leaf.mod-active > .workspace-leaf-content[data-type="empty"]) {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.empty-state {
+  background: transparent !important;
+}
+
+.empty-state-container {
+  background-color: var(--vg-editor-glass);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  padding: 28px 38px;
+  border-radius: var(--vg-card-radius, 14px);
+  @include vg-squircle;
+  box-shadow: var(--vg-card-rim), var(--vg-editor-shadow);
+}
+
+/* Drop overlay inset to match card gap */
+.workspace-drop-overlay::before {
+  width: calc(100% - var(--vg-card-gap, 8px));
+  height: calc(100% - var(--vg-card-gap, 8px));
+  margin: auto;
+  border-radius: var(--vg-card-radius, 14px);
+  @include vg-squircle;
+}
+
+/* Hide-art fallback: opaque calm tonal surfaces */
+body.vg-hide-art .workspace-split.mod-left-split .workspace-tabs,
+body.vg-hide-art .workspace-split.mod-right-split .workspace-tabs {
+  background-color: var(--background-secondary) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.vg-hide-art .workspace-split.mod-root .workspace-tabs {
+  background-color: var(--background-primary) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Impasto Brushwork Top Crest Strip (cleanly clipped to card radius) */
+body:not(.vg-hide-crest) .workspace-split.mod-root .workspace-tabs.mod-top::before,
+body:not(.vg-hide-crest) .modal::before,
+body:not(.vg-hide-crest) .prompt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-image: var(--vg-crest-bg);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.94;
+}
+
+/* Mobile full-bleed safeguard */
+body.is-phone .workspace-tabs {
+  border-radius: 0 !important;
+}

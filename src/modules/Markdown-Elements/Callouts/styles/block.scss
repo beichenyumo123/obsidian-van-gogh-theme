@@ -1,0 +1,25 @@
+/* --------------------------------------------------------------------------
+   Callout Style: Block (Impasto left accent bar)
+   -------------------------------------------------------------------------- */
+@use "../../../Core/squircle" as *;
+
+body.vg-callout-block .callout:not(
+  [data-callout-metadata*="revert"],
+  [data-callout-metadata*="card"],
+  [data-callout-metadata*="floating-card"],
+  [data-callout-metadata*="minimal-float"],
+  [data-callout-metadata*="sleek"],
+  [data-callout-metadata*="flat"],
+  [data-callout="blank-container"],
+  [data-callout="multi-column"]
+),
+.callout[data-callout-metadata~="block"]:not([data-callout-metadata*="revert"]),
+.callout[data-callout-metadata*="vg-block"]:not([data-callout-metadata*="revert"]) {
+  --callout-padding: 12px 16px;
+  border: none;
+  border-left: 4px solid rgb(var(--callout-color)) !important;
+  border-radius: 0 var(--vg-callout-radius, var(--callout-radius, 12px)) var(--vg-callout-radius, var(--callout-radius, 12px)) 0;
+  @include vg-squircle;
+  background-color: color-mix(in srgb, rgb(var(--callout-color)) 7%, transparent);
+  box-shadow: none;
+}

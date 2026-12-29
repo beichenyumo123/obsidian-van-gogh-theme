@@ -1,0 +1,547 @@
+/* @settings
+name: Van Gogh (星月夜 · 麦田群鸦)
+id: vangogh-theme
+settings:
+  - id: vg-canvas-heading
+    title: 卡片与油画浸染
+    type: heading
+    level: 2
+    collapsed: false
+  - id: vg-hide-art
+    title: 隐藏油画背景（纯色块无框卡片模式）
+    type: class-toggle
+    default: false
+  - id: vg-bg-opacity
+    title: 油画底图浓度
+    type: variable-number-slider
+    default: 0.96
+    min: 0.2
+    max: 1.0
+    step: 0.04
+  - id: vg-card-gap
+    title: 卡片间距 (px)
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 20
+    step: 1
+    format: px
+  - id: vg-card-radius
+    title: 卡片圆角 (px)
+    type: variable-number-slider
+    default: 14
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  - id: vg-corner-shape
+    title: 圆角曲率风格 (Squircle)
+    description: 超椭圆连续曲率需较新版 Obsidian / Electron 支持，旧版自动回退
+    type: class-select
+    allowEmpty: false
+    default: vg-corner-squircle
+    options:
+      - label: Squircle 连续曲率 (Apple 默认)
+        value: vg-corner-squircle
+      - label: Soft Squircle 柔和超椭圆
+        value: vg-corner-squircle-soft
+      - label: Round 标准圆角
+        value: vg-corner-round
+  - id: vg-card-shadows-strong
+    title: 加深悬浮卡片多层阴影
+    type: class-toggle
+    default: false
+  - id: vg-bg-mode
+    title: 编辑区背景透出方式
+    description: 边缘渐透（默认）：中间正文区域高对比护眼，两侧留白柔和透出油画笔触（参考 AgyTheme）
+    type: class-select
+    allowEmpty: false
+    default: vg-bg-mode-edge-fade
+    options:
+      - label: 边缘渐透（中间清晰，两侧留白透出）
+        value: vg-bg-mode-edge-fade
+      - label: 全区模糊（均匀丝绒磨砂）
+        value: vg-bg-mode-frosted
+      - label: 通透沉浸（整体低遮罩）
+        value: vg-bg-mode-immersive
+      - label: 关闭（纯色卡片，无背景透出）
+        value: vg-bg-mode-off
+  - id: vg-blur-sidebar
+    title: 侧栏浸染毛玻璃模糊 (px)
+    type: variable-number-slider
+    default: 12
+    min: 0
+    max: 32
+    step: 1
+    format: px
+  - id: vg-blur-editor
+    title: 编辑区背景模糊度 (px)
+    description: 默认 6px（兼顾油画笔触辨识度与滚动流畅度，参考 AgyTheme）
+    type: variable-number-slider
+    default: 6
+    min: 0
+    max: 32
+    step: 1
+    format: px
+  - id: vg-disable-editor-blur
+    title: 关闭编辑区实时模糊（彻底消除滚动闪烁 / 省电）
+    description: 若在 ProMotion 屏快速滚动大量代码块时仍偶发闪屏，可开启此项并保留边缘渐透质感
+    type: class-toggle
+    default: false
+  - id: vg-fade-center-width
+    title: 边缘渐透 · 正文清晰带宽度 (%)
+    type: variable-number-slider
+    default: 54
+    min: 30
+    max: 86
+    step: 2
+    format: "%"
+  - id: vg-fade-transition-width
+    title: 边缘渐透 · 渐变过渡宽度 (%)
+    type: variable-number-slider
+    default: 18
+    min: 4
+    max: 32
+    step: 2
+    format: "%"
+  - id: vg-sidebar-alpha-dark
+    title: 深色侧栏浸染遮罩不透明度（越低越通透）
+    type: variable-number-slider
+    default: 0.56
+    min: 0.25
+    max: 0.92
+    step: 0.02
+  - id: vg-sidebar-alpha-light
+    title: 浅色侧栏浸染遮罩不透明度（越低越通透）
+    type: variable-number-slider
+    default: 0.62
+    min: 0.30
+    max: 0.92
+    step: 0.02
+  - id: vg-core-alpha-dark
+    title: 深色正文区不透明度
+    description: AgyTheme 默认对应 0.91（9% 透出）
+    type: variable-number-slider
+    default: 0.91
+    min: 0.55
+    max: 0.98
+    step: 0.01
+  - id: vg-core-alpha-light
+    title: 浅色正文区不透明度
+    type: variable-number-slider
+    default: 0.92
+    min: 0.60
+    max: 0.98
+    step: 0.01
+  - id: vg-margin-alpha-dark
+    title: 深色两侧留白不透明度（边缘渐透）
+    description: AgyTheme 默认对应 0.48（52% 透出）
+    type: variable-number-slider
+    default: 0.48
+    min: 0.12
+    max: 0.92
+    step: 0.02
+  - id: vg-margin-alpha-light
+    title: 浅色两侧留白不透明度（边缘渐透）
+    type: variable-number-slider
+    default: 0.54
+    min: 0.20
+    max: 0.92
+    step: 0.02
+  - id: vg-status-bar-autohide
+    title: 状态栏自动收起（悬停右下角滑出）
+    type: class-toggle
+    default: false
+
+  - id: vg-typography-heading
+    title: 排版 · 行高与标题行距
+    type: heading
+    level: 2
+    collapsed: false
+  - id: line-height-normal
+    title: 正文行高
+    description: 同时作用于阅读视图与实时预览
+    type: variable-number-slider
+    default: 1.72
+    min: 1.2
+    max: 2.4
+    step: 0.02
+  - id: line-height-tight
+    title: 紧凑行高（列表 / 表格 / 引用）
+    type: variable-number-slider
+    default: 1.44
+    min: 1.1
+    max: 2.0
+    step: 0.02
+  - id: p-spacing
+    title: 段落间距 (em)
+    type: variable-number-slider
+    default: 1.0
+    min: 0.4
+    max: 2.4
+    step: 0.05
+    format: em
+  - id: heading-spacing
+    title: 标题全局段前间距 (em)
+    description: Obsidian 原生标题与前文的默认间距
+    type: variable-number-slider
+    default: 1.8
+    min: 0.6
+    max: 3.2
+    step: 0.05
+    format: em
+  - id: vg-custom-heading-spacing
+    title: 启用自定义标题上下间距 (px)
+    description: 开启后使用下方精确像素值统一控制阅读视图与实时预览的标题留白
+    type: class-toggle
+    default: false
+  - id: vg-heading-margin-top
+    title: 标题上间距 (px)
+    type: variable-number-slider
+    default: 22
+    min: 0
+    max: 56
+    step: 2
+    format: px
+  - id: vg-heading-margin-bottom
+    title: 标题下间距 (px)
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 28
+    step: 1
+    format: px
+  - id: vg-headings-detail-heading
+    title: H1–H6 独立字号、字重与行高
+    type: heading
+    level: 3
+    collapsed: true
+  - id: h1-size
+    title: H1 字号 (em)
+    type: variable-number-slider
+    default: 1.72
+    min: 1.1
+    max: 2.8
+    step: 0.02
+    format: em
+  - id: h1-weight
+    title: H1 字重
+    type: variable-number-slider
+    default: 650
+    min: 300
+    max: 900
+    step: 50
+  - id: h1-line-height
+    title: H1 行高
+    type: variable-number-slider
+    default: 1.18
+    min: 1.0
+    max: 2.0
+    step: 0.02
+  - id: h2-size
+    title: H2 字号 (em)
+    type: variable-number-slider
+    default: 1.40
+    min: 1.0
+    max: 2.4
+    step: 0.02
+    format: em
+  - id: h2-weight
+    title: H2 字重
+    type: variable-number-slider
+    default: 620
+    min: 300
+    max: 900
+    step: 50
+  - id: h2-line-height
+    title: H2 行高
+    type: variable-number-slider
+    default: 1.24
+    min: 1.0
+    max: 2.0
+    step: 0.02
+  - id: h3-size
+    title: H3 字号 (em)
+    type: variable-number-slider
+    default: 1.20
+    min: 0.95
+    max: 2.0
+    step: 0.02
+    format: em
+  - id: h3-weight
+    title: H3 字重
+    type: variable-number-slider
+    default: 600
+    min: 300
+    max: 900
+    step: 50
+  - id: h3-line-height
+    title: H3 行高
+    type: variable-number-slider
+    default: 1.30
+    min: 1.0
+    max: 2.0
+    step: 0.02
+  - id: h4-size
+    title: H4 字号 (em)
+    type: variable-number-slider
+    default: 1.08
+    min: 0.9
+    max: 1.8
+    step: 0.02
+    format: em
+  - id: h4-weight
+    title: H4 字重
+    type: variable-number-slider
+    default: 600
+    min: 300
+    max: 900
+    step: 50
+  - id: h4-line-height
+    title: H4 行高
+    type: variable-number-slider
+    default: 1.35
+    min: 1.0
+    max: 2.0
+    step: 0.02
+  - id: h5-size
+    title: H5 字号 (em)
+    type: variable-number-slider
+    default: 1.00
+    min: 0.85
+    max: 1.6
+    step: 0.02
+    format: em
+  - id: h5-weight
+    title: H5 字重
+    type: variable-number-slider
+    default: 600
+    min: 300
+    max: 900
+    step: 50
+  - id: h5-line-height
+    title: H5 行高
+    type: variable-number-slider
+    default: 1.40
+    min: 1.0
+    max: 2.0
+    step: 0.02
+  - id: h6-size
+    title: H6 字号 (em)
+    type: variable-number-slider
+    default: 0.94
+    min: 0.8
+    max: 1.5
+    step: 0.02
+    format: em
+  - id: h6-weight
+    title: H6 字重
+    type: variable-number-slider
+    default: 600
+    min: 300
+    max: 900
+    step: 50
+  - id: h6-line-height
+    title: H6 行高
+    type: variable-number-slider
+    default: 1.42
+    min: 1.0
+    max: 2.0
+    step: 0.02
+
+  - id: vg-callout-heading
+    title: Callout 标注框
+    type: heading
+    level: 2
+    collapsed: false
+  - id: vg-callout-style
+    title: Callout 全局样式
+    description: "单个 Callout 可通过元数据覆盖：|card、|floating-card、|minimal-float、|sleek、|block、|flat、|border、|no-border、|square、|radius-12、|accent-border、|revert"
+    type: class-select
+    allowEmpty: false
+    default: vg-callout-floating-card
+    options:
+      - label: Floating Card 悬浮卡片（默认）
+        value: vg-callout-floating-card
+      - label: Minimal Float 极简微浮雕
+        value: vg-callout-minimal-float
+      - label: Sleek 虚线分割
+        value: vg-callout-sleek
+      - label: Block 左侧厚涂条
+        value: vg-callout-block
+      - label: Flat 扁平线框
+        value: vg-callout-flat
+  - id: vg-callout-border
+    title: 显示 Callout 外边框
+    description: 作用于 Floating Card 等默认无边框的样式
+    type: class-toggle
+    default: false
+  - id: vg-callout-border-width
+    title: Callout 边框宽度 (px)
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 4
+    step: 0.5
+    format: px
+  - id: vg-callout-border-opacity
+    title: Callout 边框不透明度
+    type: variable-number-slider
+    default: 0.22
+    min: 0
+    max: 1
+    step: 0.05
+  - id: callout-radius
+    title: Callout 圆角 (px)
+    type: variable-number-slider
+    default: 12
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  - id: vg-callout-fold-position
+    title: Callout 折叠图标位置
+    type: variable-select
+    default: '0'
+    options:
+      - label: 紧随标题 (Left)
+        value: '0'
+      - label: 靠右对齐 (Right)
+        value: '1'
+  - id: vg-disable-callout-colors
+    title: 关闭梵高特调 Callout 配色（使用 Obsidian 默认色）
+    type: class-toggle
+    default: false
+
+  - id: vg-table-heading
+    title: 表格样式
+    type: heading
+    level: 2
+    collapsed: false
+  - id: vg-table-radius
+    title: 表格圆角 (px)
+    type: variable-number-slider
+    default: 10
+    min: 0
+    max: 20
+    step: 1
+    format: px
+  - id: vg-table-border-width
+    title: 表格外框厚度 (px)
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 3
+    step: 0.5
+    format: px
+  - id: vg-table-padding-y
+    title: 单元格垂直内边距 (px)
+    type: variable-number-slider
+    default: 8
+    min: 3
+    max: 16
+    step: 1
+    format: px
+  - id: vg-table-padding-x
+    title: 单元格水平内边距 (px)
+    type: variable-number-slider
+    default: 14
+    min: 6
+    max: 24
+    step: 1
+    format: px
+  - id: vg-table-width
+    title: 启用自定义表格宽度
+    type: class-toggle
+    default: false
+  - id: vg-table-width-pct
+    title: 自定义表格宽度 (%)
+    type: variable-number-slider
+    default: 100
+    min: 50
+    max: 100
+    step: 5
+    format: "%"
+  - id: vg-table-auto
+    title: 表格居中自适应内容宽度
+    type: class-toggle
+    default: false
+  - id: vg-table-align-th
+    title: 表头默认对齐
+    type: variable-select
+    default: left
+    options:
+      - label: 左对齐
+        value: left
+      - label: 居中
+        value: center
+      - label: 右对齐
+        value: right
+  - id: vg-table-align-td
+    title: 单元格默认对齐
+    type: variable-select
+    default: left
+    options:
+      - label: 左对齐
+        value: left
+      - label: 居中
+        value: center
+      - label: 右对齐
+        value: right
+  - id: vg-table-highlight
+    title: 表格斑马纹与高亮模式
+    type: class-select
+    allowEmpty: false
+    default: vg-table-row-alt
+    options:
+      - label: 交替行（默认柔和）
+        value: vg-table-row-alt
+      - label: 交替列
+        value: vg-table-col-alt
+      - label: 棋盘格
+        value: vg-table-checkered
+      - label: 无交替底色
+        value: vg-table-disable-zebra
+  - id: vg-table-disable-shadow
+    title: 关闭表格卡片阴影
+    type: class-toggle
+    default: false
+
+  - id: vg-chrome-heading
+    title: 笔触装饰与交互质感
+    type: heading
+    level: 2
+    collapsed: false
+  - id: vg-hide-crest
+    title: 隐藏顶部厚涂颜料镶边条
+    type: class-toggle
+    default: false
+  - id: vg-disable-brush-rules
+    title: 关闭标题笔触下划线与星点分隔线
+    type: class-toggle
+    default: false
+  - id: vg-header-divider-color
+    title: 标题笔触下划线跟随标题颜色
+    type: class-toggle
+    default: false
+  - id: vg-disable-spring-motion
+    title: 关闭弹性按压微交互
+    type: class-toggle
+    default: false
+  - id: vg-disable-hover-line
+    title: 关闭阅读/编辑悬浮行微高亮
+    type: class-toggle
+    default: false
+  - id: vg-hover-line-fade
+    title: 悬浮行高亮自动淡出
+    type: class-toggle
+    default: false
+  - id: vg-current-line
+    title: 启用当前编辑行柔和胶囊高亮
+    type: class-toggle
+    default: false
+  - id: vg-disable-code-dots
+    title: 关闭代码块左上角圆点装饰
+    type: class-toggle
+    default: false
+*/

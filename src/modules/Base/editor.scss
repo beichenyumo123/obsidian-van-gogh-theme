@@ -1,0 +1,53 @@
+/* --------------------------------------------------------------------------
+   Base Editor Polish — Active Line, Typography Smoothing & Fold Indicators
+   -------------------------------------------------------------------------- */
+@use "../Core/squircle" as *;
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Match Live Preview heading fold indicators to visual em heading sizes */
+.markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-indicator {
+  margin-left: -22px;
+  padding: 0 6px;
+}
+
+/* Optional soft capsule highlight for the active editing line (no transition on bare .cm-line to avoid scroll flicker) */
+body.vg-current-line .markdown-source-view.mod-cm6 {
+  .cm-active.cm-line:not([class*="HyperMD-codeblock"]):not(.HyperMD-table-row) {
+    background-color: var(--vg-line-active-bg);
+    box-shadow: inset 3px 0 0 0 var(--vg-line-active-indicator),
+                inset 0 0 0 1px var(--vg-line-active-border),
+                var(--vg-line-active-shadow);
+    border-radius: 6px;
+  }
+
+  /* Keep active lines inside tables flat and flush with the grid */
+  .cm-active.cm-line.HyperMD-table-row,
+  .cm-table-widget .cm-active.cm-line {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px var(--vg-line-active-border);
+  }
+}
+
+/* Highlighted gutter number matches accent */
+.cm-lineNumbers .cm-gutterElement.cm-active {
+  color: var(--interactive-accent);
+  font-weight: 600;
+}
+
+/* Crisp tabular numerals for line numbers */
+.cm-lineNumbers .cm-gutterElement {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth focus rings for inputs */
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+.search-input-container input:focus {
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--interactive-accent) 22%, transparent);
+}

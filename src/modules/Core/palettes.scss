@@ -1,0 +1,401 @@
+/* --------------------------------------------------------------------------
+   Light Mode — 《麦田群鸦》 (Wheatfield with Crows, Auvers 1890)
+   -------------------------------------------------------------------------- */
+body.theme-light,
+.theme-light {
+  color-scheme: light;
+
+  --vg-art: var(--vg-art-light);
+  --vg-stage-fallback: linear-gradient(180deg, #3F74C2 0%, #7DAEDF 40%, #E2BE45 44%, #C9963A 100%);
+  --vg-art-scrim: rgba(252, 245, 228, 0.08);
+
+  --vg-editor-rgb: 252, 247, 236;
+  --vg-core-alpha: var(--vg-core-alpha-light);
+  --vg-margin-alpha: var(--vg-margin-alpha-light);
+  --vg-sidebar-glass: rgba(242, 232, 210, var(--vg-sidebar-alpha-light));
+  --vg-editor-glass: rgba(var(--vg-editor-rgb), var(--vg-core-alpha-light));
+  --vg-editor-margin-glass: rgba(var(--vg-editor-rgb), var(--vg-margin-alpha-light));
+  --vg-header-tint: rgba(239, 228, 206, 0.34);
+  --vg-popover-glass: rgba(255, 253, 248, 0.90);
+  --vg-glass-highlight: rgba(255, 253, 248, 0.72);
+  --vg-card-rim: inset 0 1px 0 var(--vg-glass-highlight), inset 0 0 0 1px rgba(120, 82, 34, 0.12);
+  --vg-card-shadow: 0 10px 30px -10px rgba(58, 38, 14, 0.22), 0 2px 8px -2px rgba(58, 38, 14, 0.10);
+  --vg-card-shadow-strong: 0 18px 46px -12px rgba(58, 38, 14, 0.30), 0 4px 14px -2px rgba(58, 38, 14, 0.14);
+  --vg-editor-shadow: 0 14px 40px -12px rgba(58, 38, 14, 0.26), 0 2px 10px -2px rgba(58, 38, 14, 0.10);
+  --vg-menu-shadow: 0 18px 42px -12px rgba(58, 38, 14, 0.24), 0 4px 12px -2px rgba(58, 38, 14, 0.10);
+  --vg-pill-shadow: 0 2px 8px rgba(58, 38, 14, 0.12);
+
+  /* Layered soft elevation for Floating Card Callouts (AnuPpuccin pattern) */
+  --vg-callout-card-shadow-theme: 0 2px 4px rgba(58, 38, 14, 0.045),
+    0 8px 20px rgba(58, 38, 14, 0.075),
+    0 16px 36px rgba(58, 38, 14, 0.06);
+  --vg-callout-border-boost: 0.08;
+
+  /* Ambient line-hover / active-line highlight */
+  --vg-line-hover-bg: rgba(166, 78, 18, 0.048);
+  --vg-line-hover-border: rgba(166, 78, 18, 0.12);
+  --vg-line-active-bg: rgba(166, 78, 18, 0.07);
+  --vg-line-active-border: rgba(166, 78, 18, 0.18);
+  --vg-line-active-indicator: rgba(166, 78, 18, 0.78);
+  --vg-line-active-shadow: 0 2px 6px rgba(58, 38, 14, 0.06);
+
+  /* Brushwork & accents */
+  --vg-brush-accent: #D98524;
+  --vg-heading-rule: rgba(166, 78, 18, 0.30);
+  --vg-hr-line: rgba(38, 28, 18, 0.18);
+  --vg-crest-bg: linear-gradient(90deg, #5F8A5B 0%, #E7BF3C 28%, #F2C94C 50%, #D98524 76%, #A64E12 100%);
+  --vg-send-bg: linear-gradient(150deg, #B55817 0%, #A64E12 54%, #8A3E0C 100%);
+
+  /* Core Obsidian Palette */
+  --background-primary: #FCF7EC;
+  --background-primary-alt: #F5ECDA;
+  --background-secondary: #EFE4CE;
+  --background-secondary-alt: #E8D9BE;
+  --background-modifier-hover: rgba(166, 78, 18, 0.09);
+  --background-modifier-active-hover: rgba(166, 78, 18, 0.15);
+  --background-modifier-border: rgba(38, 28, 18, 0.09);
+  --background-modifier-border-hover: rgba(166, 78, 18, 0.26);
+  --background-modifier-border-focus: rgba(166, 78, 18, 0.45);
+  --background-modifier-form-field: rgba(241, 231, 210, 0.78);
+  --background-modifier-form-field-hover: rgba(232, 217, 190, 0.90);
+  --background-modifier-box-shadow: rgba(58, 38, 14, 0.14);
+  --background-modifier-success: #256940;
+  --background-modifier-error: #B32E2E;
+  --background-modifier-error-hover: #962424;
+  --background-modifier-cover: rgba(34, 22, 10, 0.30);
+  --background-modifier-message: #FFFDF8;
+
+  /* Ink & Semantics */
+  --text-normal: #261C12;
+  --text-muted: #56422F;
+  --text-faint: #7A654D;
+  --text-on-accent: #FFFFFF;
+  --text-on-accent-inverted: #261C12;
+  --text-error: #B32E2E;
+  --text-warning: #8C5106;
+  --text-success: #256940;
+  --text-accent: #9C4810;
+  --text-accent-hover: #7D370A;
+  --text-selection: rgba(222, 162, 34, 0.28);
+  --text-highlight-bg: rgba(242, 201, 76, 0.40);
+  --text-highlight-bg-active: rgba(217, 133, 36, 0.44);
+
+  --interactive-normal: rgba(241, 231, 210, 0.85);
+  --interactive-hover: rgba(232, 217, 190, 0.95);
+  --interactive-accent: #A64E12;
+  --interactive-accent-hover: #8A3E0C;
+  --interactive-accent-hsl: 24, 80%, 36%;
+  --accent-rgb: 166, 78, 18;
+
+  /* Headings & Formatting */
+  --h1-color: #261C12;
+  --h2-color: #2D2014;
+  --h3-color: #4D351E;
+  --h4-color: #6B441C;
+  --h5-color: #7D4B1B;
+  --h6-color: #68533C;
+  --bold-color: #93450D;
+  --italic-color: #4D3B28;
+  --link-color: #9C4810;
+  --link-color-hover: #7D370A;
+  --link-external-color: #1D5878;
+  --link-external-color-hover: #143F57;
+  --link-unresolved-color: #8C6D46;
+  --link-unresolved-opacity: 0.78;
+  --link-decoration: underline;
+  --link-decoration-color: rgba(156, 72, 16, 0.36);
+  --link-decoration-thickness: 1px;
+
+  /* Code & Syntax */
+  --code-background: rgba(240, 231, 214, 0.82);
+  --code-normal: #2B2014;
+  --code-comment: #7E6951;
+  --code-function: #93450D;
+  --code-important: #B32E2E;
+  --code-keyword: #6A499E;
+  --code-operator: #8C5106;
+  --code-property: #1D5878;
+  --code-punctuation: #68533C;
+  --code-string: #256940;
+  --code-tag: #B84222;
+  --code-value: #A64E12;
+  --vg-inline-code-bg: rgba(29, 88, 120, 0.095);
+  --vg-inline-code-border: rgba(29, 88, 120, 0.16);
+  --vg-inline-code-fg: #1D5878;
+
+  /* Blockquotes, Tables & Tags */
+  --blockquote-border-color: #A64E12;
+  --blockquote-background-color: rgba(166, 78, 18, 0.06);
+  --blockquote-color: #4D3B28;
+
+  --vg-table-bg: rgba(255, 253, 248, 0.62);
+  --vg-table-border-color: rgba(102, 72, 34, 0.16);
+  --vg-table-shadow: 0 1px 2px rgba(58, 38, 14, 0.035), 0 6px 16px -4px rgba(58, 38, 14, 0.08);
+  --vg-table-header-bg: rgba(232, 217, 190, 0.68);
+  --vg-table-header-border: rgba(120, 82, 34, 0.22);
+  --vg-table-header-text: #3E2D1D;
+  --vg-table-cell-border: rgba(102, 72, 34, 0.11);
+  --vg-table-row-hover: rgba(166, 78, 18, 0.075);
+  --vg-table-row-alt: rgba(120, 82, 34, 0.035);
+  --table-background: transparent;
+  --table-header-background: var(--vg-table-header-bg);
+  --table-header-color: var(--vg-table-header-text);
+  --table-row-alt-background: var(--vg-table-row-alt);
+  --table-row-background-hover: var(--vg-table-row-hover);
+  --table-border-color: var(--vg-table-border-color);
+
+  --tag-background: rgba(166, 78, 18, 0.12);
+  --tag-color: #8A3E0C;
+  --tag-background-hover: rgba(166, 78, 18, 0.20);
+  --tag-border-width: 0px;
+
+  /* Navigation & Chrome */
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --tab-container-background: transparent;
+  --tab-background-active: rgba(255, 253, 248, 0.72);
+  --tab-text-color: #5A4632;
+  --tab-text-color-active: #261C12;
+  --tab-text-color-focused-active: #261C12;
+  --tab-outline-color: transparent;
+  --divider-color: transparent;
+  --status-bar-background: rgba(242, 232, 210, 0.72);
+  --status-bar-text-color: #4D3B28;
+  --status-bar-border-color: transparent;
+  --nav-item-color: #3D2E20;
+  --nav-item-color-hover: #1E150D;
+  --nav-item-color-active: #7D370A;
+  --nav-item-background-hover: rgba(255, 253, 248, 0.48);
+  --nav-item-background-active: rgba(246, 222, 180, 0.76);
+  --nav-item-background-selected: rgba(226, 200, 152, 0.68);
+  --nav-collapse-icon-color: #7A654D;
+  --modal-background: #FFFDF8;
+  --modal-border-color: transparent;
+  --prompt-background: #FFFDF8;
+  --prompt-border-color: transparent;
+  --checklist-done-color: #7E6951;
+  --checkbox-color: #A64E12;
+  --checkbox-color-hover: #8A3E0C;
+  --checkbox-border-color: rgba(166, 78, 18, 0.40);
+
+  /* Scrollbars */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(38, 28, 18, 0.20);
+  --scrollbar-active-thumb-bg: rgba(166, 78, 18, 0.55);
+
+  /* Graph & Canvas */
+  --graph-line: rgba(104, 83, 60, 0.28);
+  --graph-node: #A64E12;
+  --graph-node-unresolved: #B39A74;
+  --graph-node-focused: #D98524;
+  --graph-node-tag: #256940;
+  --graph-node-attachment: #1D5878;
+  --canvas-background: transparent;
+
+  /* Notebook Navigator transparency */
+  --nn-calendar-right-sidebar-bg: transparent;
+  --nn-preview-bg: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Dark Mode — 《星月夜》 (The Starry Night, Saint-Rémy 1889)
+   -------------------------------------------------------------------------- */
+body.theme-dark,
+.theme-dark {
+  color-scheme: dark;
+
+  --vg-art: var(--vg-art-dark);
+  --vg-stage-fallback: linear-gradient(145deg, #0C1A38 0%, #10182A 54%, #1B2B4B 100%);
+  --vg-art-scrim: rgba(6, 12, 26, 0.14);
+
+  --vg-editor-rgb: 12, 20, 38;
+  --vg-core-alpha: var(--vg-core-alpha-dark);
+  --vg-margin-alpha: var(--vg-margin-alpha-dark);
+  --vg-sidebar-glass: rgba(10, 18, 36, var(--vg-sidebar-alpha-dark));
+  --vg-editor-glass: rgba(var(--vg-editor-rgb), var(--vg-core-alpha-dark));
+  --vg-editor-margin-glass: rgba(var(--vg-editor-rgb), var(--vg-margin-alpha-dark));
+  --vg-header-tint: rgba(8, 14, 28, 0.28);
+  --vg-popover-glass: rgba(20, 31, 54, 0.90);
+  --vg-glass-highlight: rgba(255, 248, 224, 0.11);
+  --vg-card-rim: inset 0 1px 0 var(--vg-glass-highlight), inset 0 0 0 1px rgba(178, 198, 236, 0.08);
+  --vg-card-shadow: 0 10px 30px -10px rgba(2, 6, 16, 0.62), 0 2px 8px -2px rgba(2, 6, 16, 0.35);
+  --vg-card-shadow-strong: 0 18px 48px -12px rgba(2, 6, 16, 0.78), 0 4px 16px -2px rgba(2, 6, 16, 0.46);
+  --vg-editor-shadow: 0 16px 46px -12px rgba(2, 6, 16, 0.72), 0 2px 10px -2px rgba(2, 6, 16, 0.42);
+  --vg-menu-shadow: 0 18px 46px -12px rgba(2, 6, 16, 0.80), 0 4px 12px -2px rgba(2, 6, 16, 0.44);
+  --vg-pill-shadow: 0 2px 8px rgba(2, 6, 16, 0.45);
+
+  /* Layered soft elevation for Floating Card Callouts */
+  --vg-callout-card-shadow-theme: 0 2px 4px rgba(2, 6, 16, 0.26),
+    0 8px 22px rgba(2, 6, 16, 0.34),
+    0 16px 38px rgba(2, 6, 16, 0.28);
+  --vg-callout-border-boost: 0;
+
+  /* Ambient line-hover / active-line highlight */
+  --vg-line-hover-bg: rgba(244, 241, 228, 0.045);
+  --vg-line-hover-border: rgba(212, 216, 230, 0.10);
+  --vg-line-active-bg: rgba(233, 188, 66, 0.075);
+  --vg-line-active-border: rgba(233, 188, 66, 0.20);
+  --vg-line-active-indicator: rgba(233, 188, 66, 0.88);
+  --vg-line-active-shadow: 0 2px 8px rgba(2, 6, 16, 0.28);
+
+  /* Brushwork & accents */
+  --vg-brush-accent: #E9BC42;
+  --vg-heading-rule: rgba(233, 188, 66, 0.32);
+  --vg-hr-line: rgba(212, 216, 230, 0.20);
+  --vg-crest-bg: linear-gradient(90deg, #1E3A7A 0%, #2F64B5 26%, #4596A8 50%, #E9BC42 78%, #E58D35 100%);
+  --vg-send-bg: linear-gradient(150deg, #F4CA56 0%, #E9BC42 54%, #D4A42B 100%);
+
+  /* Core Obsidian Palette */
+  --background-primary: #10182A;
+  --background-primary-alt: #141E33;
+  --background-secondary: #0A101E;
+  --background-secondary-alt: #0D1526;
+  --background-modifier-hover: rgba(244, 241, 228, 0.08);
+  --background-modifier-active-hover: rgba(233, 188, 66, 0.16);
+  --background-modifier-border: rgba(212, 216, 230, 0.09);
+  --background-modifier-border-hover: rgba(233, 188, 66, 0.30);
+  --background-modifier-border-focus: rgba(233, 188, 66, 0.50);
+  --background-modifier-form-field: rgba(20, 31, 54, 0.72);
+  --background-modifier-form-field-hover: rgba(31, 45, 74, 0.86);
+  --background-modifier-box-shadow: rgba(2, 6, 16, 0.62);
+  --background-modifier-success: #64C9A4;
+  --background-modifier-error: #FA9494;
+  --background-modifier-error-hover: #E07878;
+  --background-modifier-cover: rgba(4, 8, 18, 0.74);
+  --background-modifier-message: #1F2D4A;
+
+  /* Ink & Semantics */
+  --text-normal: #F4F1E4;
+  --text-muted: #B8C4DE;
+  --text-faint: #8493B5;
+  --text-on-accent: #10182A;
+  --text-on-accent-inverted: #F4F1E4;
+  --text-error: #FA9494;
+  --text-warning: #F0BE52;
+  --text-success: #64C9A4;
+  --text-accent: #F0C654;
+  --text-accent-hover: #F8D97C;
+  --text-selection: rgba(233, 188, 66, 0.26);
+  --text-highlight-bg: rgba(233, 188, 66, 0.30);
+  --text-highlight-bg-active: rgba(233, 188, 66, 0.44);
+
+  --interactive-normal: rgba(29, 42, 69, 0.78);
+  --interactive-hover: rgba(39, 55, 88, 0.90);
+  --interactive-accent: #E9BC42;
+  --interactive-accent-hover: #F3CB5F;
+  --interactive-accent-hsl: 44, 79%, 59%;
+  --accent-rgb: 233, 188, 66;
+
+  /* Headings & Formatting */
+  --h1-color: #F8F3DF;
+  --h2-color: #F4CE62;
+  --h3-color: #EBDCA4;
+  --h4-color: #8FC4F8;
+  --h5-color: #7AD4DC;
+  --h6-color: #98A6C4;
+  --bold-color: #F4CE62;
+  --italic-color: #D4D8E6;
+  --link-color: #F0C654;
+  --link-color-hover: #F8D97C;
+  --link-external-color: #7AD4DC;
+  --link-external-color-hover: #9BE5EB;
+  --link-unresolved-color: #909EC0;
+  --link-unresolved-opacity: 0.78;
+  --link-decoration: underline;
+  --link-decoration-color: rgba(240, 198, 84, 0.42);
+  --link-decoration-thickness: 1px;
+
+  /* Code & Syntax */
+  --code-background: rgba(8, 14, 28, 0.78);
+  --code-normal: #F2EBD6;
+  --code-comment: #8493B5;
+  --code-function: #7BAEF7;
+  --code-important: #FA9494;
+  --code-keyword: #B292EB;
+  --code-operator: #F0BE52;
+  --code-property: #7AD4DC;
+  --code-punctuation: #98A6C4;
+  --code-string: #64C9A4;
+  --code-tag: #F09356;
+  --code-value: #E9BC42;
+  --vg-inline-code-bg: rgba(42, 62, 102, 0.58);
+  --vg-inline-code-border: rgba(122, 212, 220, 0.22);
+  --vg-inline-code-fg: #7AD4DC;
+
+  /* Blockquotes, Tables & Tags */
+  --blockquote-border-color: #E9BC42;
+  --blockquote-background-color: rgba(233, 188, 66, 0.065);
+  --blockquote-color: #DCE1EE;
+
+  --vg-table-bg: rgba(16, 24, 42, 0.58);
+  --vg-table-border-color: rgba(178, 198, 236, 0.14);
+  --vg-table-shadow: 0 2px 4px rgba(2, 6, 16, 0.24), 0 8px 20px -4px rgba(2, 6, 16, 0.48);
+  --vg-table-header-bg: rgba(29, 42, 69, 0.72);
+  --vg-table-header-border: rgba(178, 198, 236, 0.22);
+  --vg-table-header-text: #E2E7F4;
+  --vg-table-cell-border: rgba(178, 198, 236, 0.09);
+  --vg-table-row-hover: rgba(233, 188, 66, 0.085);
+  --vg-table-row-alt: rgba(255, 248, 224, 0.026);
+  --table-background: transparent;
+  --table-header-background: var(--vg-table-header-bg);
+  --table-header-color: var(--vg-table-header-text);
+  --table-row-alt-background: var(--vg-table-row-alt);
+  --table-row-background-hover: var(--vg-table-row-hover);
+  --table-border-color: var(--vg-table-border-color);
+
+  --tag-background: rgba(233, 188, 66, 0.15);
+  --tag-color: #F4CE62;
+  --tag-background-hover: rgba(233, 188, 66, 0.25);
+  --tag-border-width: 0px;
+
+  /* Navigation & Chrome */
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --tab-container-background: transparent;
+  --tab-background-active: rgba(39, 55, 88, 0.62);
+  --tab-text-color: #9BAAC9;
+  --tab-text-color-active: #F4F1E4;
+  --tab-text-color-focused-active: #F4CE62;
+  --tab-outline-color: transparent;
+  --divider-color: transparent;
+  --status-bar-background: rgba(10, 18, 36, 0.68);
+  --status-bar-text-color: #B8C4DE;
+  --status-bar-border-color: transparent;
+  --nav-item-color: #CFD8EC;
+  --nav-item-color-hover: #FFFFFF;
+  --nav-item-color-active: #F6D26C;
+  --nav-item-background-hover: rgba(244, 241, 228, 0.08);
+  --nav-item-background-active: rgba(233, 188, 66, 0.20);
+  --nav-item-background-selected: rgba(42, 59, 96, 0.66);
+  --nav-collapse-icon-color: #8A99BC;
+  --modal-background: #16223A;
+  --modal-border-color: transparent;
+  --prompt-background: #16223A;
+  --prompt-border-color: transparent;
+  --checklist-done-color: #8493B5;
+  --checkbox-color: #E9BC42;
+  --checkbox-color-hover: #F3CB5F;
+  --checkbox-border-color: rgba(233, 188, 66, 0.45);
+
+  /* Scrollbars */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(212, 216, 230, 0.20);
+  --scrollbar-active-thumb-bg: rgba(233, 188, 66, 0.56);
+
+  /* Graph & Canvas */
+  --graph-line: rgba(152, 166, 196, 0.28);
+  --graph-node: #E9BC42;
+  --graph-node-unresolved: #4B5F88;
+  --graph-node-focused: #F4CE62;
+  --graph-node-tag: #64C9A4;
+  --graph-node-attachment: #7AD4DC;
+  --canvas-background: transparent;
+
+  /* Notebook Navigator transparency */
+  --nn-calendar-right-sidebar-bg: transparent;
+  --nn-preview-bg: transparent;
+}

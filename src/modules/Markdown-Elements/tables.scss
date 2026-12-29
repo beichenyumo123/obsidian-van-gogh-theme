@@ -1,0 +1,278 @@
+/* --------------------------------------------------------------------------
+   Enhanced Card Tables — Clean Single Container, Squircle Curvature,
+   Concentric Corner Radii, Dataview Compatibility & Callout Blending
+   Pattern adapted from AnuPpuccin tables.scss (Card Tables V2).
+   -------------------------------------------------------------------------- */
+@use "../Core/squircle" as *;
+
+/* Surface toggles driven by Style Settings */
+body.vg-table-disable-shadow {
+  --vg-table-shadow: none;
+}
+
+body.vg-table-disable-zebra {
+  --vg-table-row-alt: transparent;
+}
+
+/* Reset Live Preview outer .table-editor wrapper so zero double border/radius */
+.cm-embed-block.cm-table-widget .table-editor,
+.cm-table-widget .table-editor,
+.table-editor {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  outline: none !important;
+}
+
+/* Single rounded container: .table-wrapper */
+:is(.markdown-rendered, .is-live-preview):not(.cards) .table-wrapper:not(:has(> table.cards)):not(:has(> table.table-disable)) {
+  --vg-table-inner-radius: max(0px, calc(var(--vg-table-radius, 10px) - var(--vg-table-border-width, 1px)));
+  border-radius: var(--vg-table-radius, 10px) !important;
+  @include vg-squircle;
+  border: var(--vg-table-border-width, 1px) solid var(--vg-table-border-color) !important;
+  background-color: var(--vg-table-bg) !important;
+  box-shadow: var(--vg-table-shadow) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  margin: 1.05em 0 !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb-bg);
+    border-radius: 999px;
+
+    &:hover {
+      background-color: var(--scrollbar-active-thumb-bg);
+    }
+  }
+}
+
+/* Standalone tables without .table-wrapper (e.g. Dataview, raw HTML) */
+:is(.markdown-rendered, .is-live-preview):not(.cards) :not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable):not(.cards *),
+table.dataview.table-view-table:not(.cards):not(.cards *) {
+  --vg-table-inner-radius: max(0px, calc(var(--vg-table-radius, 10px) - var(--vg-table-border-width, 1px)));
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: var(--vg-table-radius, 10px) !important;
+  @include vg-squircle;
+  border: var(--vg-table-border-width, 1px) solid var(--vg-table-border-color) !important;
+  background-color: var(--vg-table-bg) !important;
+  box-shadow: var(--vg-table-shadow) !important;
+  margin: 1.05em 0 !important;
+  overflow: hidden !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+/* Inner table inside .table-wrapper drops its own outer border & spacing */
+:is(.markdown-rendered, .is-live-preview):not(.cards) .table-wrapper:not(:has(> table.cards)):not(:has(> table.table-disable)) > table,
+.table-wrapper:not(:has(> table.cards)):not(:has(> table.table-disable)) > table {
+  width: 100% !important;
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+}
+
+/* Blend tables nested inside Callouts cleanly */
+.callout :is(.table-wrapper, :not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable)) {
+  --vg-table-bg: color-mix(in srgb, var(--background-primary) 68%, transparent);
+  --vg-table-shadow: none;
+  margin: 0.7em 0 !important;
+}
+
+/* Header cells */
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) thead th,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) thead th,
+table.dataview.table-view-table:not(.cards):not(.cards *) thead th {
+  background-color: var(--vg-table-header-bg) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-bottom: 1.5px solid var(--vg-table-header-border) !important;
+  border-right: 1px solid var(--vg-table-cell-border) !important;
+  color: var(--vg-table-header-text) !important;
+  font-size: var(--vg-table-header-font-size, 0.88em);
+  font-weight: var(--vg-table-header-font-weight, 600);
+  letter-spacing: var(--vg-table-header-letter-spacing, 0.03em);
+  padding: var(--vg-table-cell-padding, 8px 14px);
+  vertical-align: middle;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+
+  &:not([align]) {
+    text-align: var(--vg-table-align-th, left);
+  }
+
+  &:last-child {
+    border-right: none !important;
+  }
+}
+
+/* Body & Footer cells */
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) :is(tbody, tfoot) td,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) :is(tbody, tfoot) td,
+table.dataview.table-view-table:not(.cards):not(.cards *) :is(tbody, tfoot) td {
+  padding: var(--vg-table-cell-padding, 8px 14px);
+  border-top: none !important;
+  border-left: none !important;
+  border-bottom: 1px solid var(--vg-table-cell-border) !important;
+  border-right: 1px solid var(--vg-table-cell-border) !important;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  transition: background-color 150ms ease;
+
+  &:not([align]) {
+    text-align: var(--vg-table-align-td, left);
+  }
+
+  &:last-child {
+    border-right: none !important;
+  }
+}
+
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) tfoot tr:first-child td,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) tfoot tr:first-child td {
+  border-top: 1.5px solid var(--vg-table-header-border) !important;
+  background-color: var(--vg-table-header-bg);
+}
+
+/* Concentric top corners (standard & headerless HTML tables) */
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) thead tr:first-child > th:first-child,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) thead tr:first-child > th:first-child,
+table.dataview.table-view-table:not(.cards):not(.cards *) thead tr:first-child > th:first-child,
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable):not(:has(> thead)) > tbody > tr:first-child > td:first-child,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable):not(:has(> thead)) > tbody > tr:first-child > td:first-child {
+  border-top-left-radius: var(--vg-table-inner-radius, 9px);
+  @include vg-squircle;
+}
+
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) thead tr:first-child > th:last-child,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) thead tr:first-child > th:last-child,
+table.dataview.table-view-table:not(.cards):not(.cards *) thead tr:first-child > th:last-child,
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable):not(:has(> thead)) > tbody > tr:first-child > td:last-child,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable):not(:has(> thead)) > tbody > tr:first-child > td:last-child {
+  border-top-right-radius: var(--vg-table-inner-radius, 9px);
+  @include vg-squircle;
+}
+
+/* Header-only tables: drop bottom rule & round bottom corners */
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable):not(:has(> tbody > tr)):not(:has(> tfoot > tr)) > thead > tr:last-child > th,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable):not(:has(> tbody > tr)):not(:has(> tfoot > tr)) > thead > tr:last-child > th,
+table.dataview.table-view-table:not(.cards):not(.cards *):not(:has(> tbody > tr)):not(:has(> tfoot > tr)) > thead > tr:last-child > th {
+  border-bottom: none !important;
+
+  &:first-child {
+    border-bottom-left-radius: var(--vg-table-inner-radius, 9px);
+    @include vg-squircle;
+  }
+
+  &:last-child {
+    border-bottom-right-radius: var(--vg-table-inner-radius, 9px);
+    @include vg-squircle;
+  }
+}
+
+/* Last row border removal & concentric bottom corners */
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable):not(:has(> tfoot > tr)) > tbody > tr:last-child > td,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable):not(:has(> tfoot > tr)) > tbody > tr:last-child > td,
+table.dataview.table-view-table:not(.cards):not(.cards *):not(:has(> tfoot > tr)) > tbody > tr:last-child > td,
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) > tfoot > tr:last-child > td,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) > tfoot > tr:last-child > td {
+  border-bottom: none !important;
+
+  &:first-child {
+    border-bottom-left-radius: var(--vg-table-inner-radius, 9px);
+    @include vg-squircle;
+  }
+
+  &:last-child {
+    border-bottom-right-radius: var(--vg-table-inner-radius, 9px);
+    @include vg-squircle;
+  }
+}
+
+/* Hover highlight */
+:is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) tbody tr:hover td,
+:not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) tbody tr:hover td,
+table.dataview.table-view-table:not(.cards):not(.cards *) tbody tr:hover td {
+  background-color: var(--vg-table-row-hover) !important;
+}
+
+/* Zebra / Column / Checkered highlight modes */
+body:not(.vg-table-col-alt):not(.vg-table-checkered):not(.vg-table-disable-zebra) {
+  :is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) tbody tr:nth-child(even) td,
+  :not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) tbody tr:nth-child(even) td,
+  table.dataview.table-view-table:not(.cards):not(.cards *) tbody tr:nth-child(even) td {
+    background-color: var(--vg-table-row-alt);
+  }
+}
+
+body.vg-table-col-alt {
+  :is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) tbody tr td:nth-child(even),
+  :not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable) tbody tr td:nth-child(even),
+  table.dataview.table-view-table:not(.cards):not(.cards *) tbody tr td:nth-child(even) {
+    background-color: var(--vg-table-row-alt);
+  }
+}
+
+body.vg-table-checkered {
+  :is(.table-wrapper, .table-editor) table:not(.cards):not(.table-disable) tbody {
+    tr td:nth-child(even),
+    tr:nth-child(even) td {
+      background-color: var(--vg-table-row-alt);
+    }
+
+    tr:nth-child(even) td:nth-child(even) {
+      background-color: color-mix(in srgb, var(--vg-table-header-bg) 55%, transparent);
+    }
+  }
+}
+
+/* Auto-center & Custom Width helpers */
+body.vg-table-auto :is(.markdown-rendered, .is-live-preview):not(.cards) {
+  .table-wrapper:not(:has(> table.cards)):not(:has(> table.table-disable)),
+  :not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable):not(.dataview) {
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+body.vg-table-width :is(.markdown-rendered, .is-live-preview):not(.cards) {
+  .table-wrapper:not(:has(> table.cards)):not(:has(> table.table-disable)),
+  :not(.table-wrapper):not(.table-editor) > table:not(.cards):not(.table-disable):not(.dataview) {
+    width: var(--vg-table-width-pct, 100%);
+  }
+}
+
+/* Native Obsidian 1.5+ table drag handles & menu button */
+.cm-table-widget .table-col-drag-handle,
+.cm-table-widget .table-row-drag-handle {
+  border-radius: 4px;
+  @include vg-squircle;
+  opacity: 0.45;
+  transition: opacity 150ms ease, background-color 150ms ease;
+
+  &:hover {
+    opacity: 0.92;
+    background-color: var(--vg-table-header-border);
+  }
+}
+
+.cm-table-widget .table-editor-menu-button {
+  border-radius: 4px;
+  @include vg-squircle;
+}

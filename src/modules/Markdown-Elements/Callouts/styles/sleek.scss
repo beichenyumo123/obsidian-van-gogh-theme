@@ -1,0 +1,43 @@
+/* --------------------------------------------------------------------------
+   Callout Style: Sleek (Tinted title bar + dashed divider)
+   -------------------------------------------------------------------------- */
+@use "../../../Core/squircle" as *;
+
+body.vg-callout-sleek .callout:not(
+  [data-callout-metadata*="revert"],
+  [data-callout-metadata*="card"],
+  [data-callout-metadata*="floating-card"],
+  [data-callout-metadata*="minimal-float"],
+  [data-callout-metadata*="block"],
+  [data-callout-metadata*="flat"],
+  [data-callout="blank-container"],
+  [data-callout="multi-column"]
+),
+.callout[data-callout-metadata~="sleek"]:not([data-callout-metadata*="revert"]),
+.callout[data-callout-metadata*="vg-sleek"]:not([data-callout-metadata*="revert"]) {
+  --callout-padding: 0;
+  border: 1px solid color-mix(in srgb, rgb(var(--callout-color)) 20%, transparent);
+  border-radius: var(--vg-callout-radius, var(--callout-radius, 12px));
+  @include vg-squircle;
+  background-color: color-mix(in srgb, rgb(var(--callout-color)) 4.5%, var(--background-primary-alt));
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+
+  > .callout-title {
+    padding: 10px 14px;
+    background-color: color-mix(in srgb, rgb(var(--callout-color)) 11%, transparent);
+
+    .callout-icon {
+      color: rgb(var(--callout-color));
+    }
+  }
+
+  > .callout-content {
+    padding: 10px 14px 12px 14px;
+    border-top: 1px dashed color-mix(in srgb, rgb(var(--callout-color)) 32%, transparent);
+  }
+
+  &.is-collapsed > .callout-content {
+    border-top-color: transparent;
+  }
+}

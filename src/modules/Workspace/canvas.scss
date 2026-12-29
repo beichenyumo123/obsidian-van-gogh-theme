@@ -1,0 +1,71 @@
+/* --------------------------------------------------------------------------
+   Layer-0 Full-Bleed Oil Painting Canvas & Transparent Chrome Walls
+   -------------------------------------------------------------------------- */
+body:not(.vg-hide-art) {
+  background-color: var(--background-secondary) !important;
+  background-image: var(--vg-stage-fallback) !important;
+}
+
+body:not(.vg-hide-art)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--vg-art-scrim), var(--vg-art-scrim)), var(--vg-art);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: var(--vg-bg-opacity, 0.96);
+  /* Pin the static oil-painting backdrop to its own GPU layer so scrolling never re-composites it */
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  contain: strict;
+}
+
+.app-container {
+  background: transparent !important;
+}
+
+body.vg-hide-art .app-container {
+  background-color: var(--background-secondary) !important;
+}
+
+/* Clear wrapper walls so floating cards reveal the oil painting behind */
+.horizontal-main-container,
+.workspace,
+.workspace-split,
+.workspace-sidedock-content,
+.workspace-ribbon,
+.titlebar,
+.titlebar-button-container,
+.workspace-tab-container,
+.workspace-leaf,
+.workspace-leaf-content,
+.view-content,
+.markdown-source-view,
+.markdown-preview-view,
+.cm-editor,
+.cm-scroller,
+.nav-files-container,
+.nav-header,
+.workspace-split .workspace-tab-header-container,
+.calendar-container,
+.tag-container,
+.backlink-pane,
+.outgoing-link-pane,
+.outline-view {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Invisible resize handles until hovered */
+.workspace-leaf-resize-handle {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  transition: background-color 160ms ease;
+}
+
+.workspace-leaf-resize-handle:hover {
+  background-color: var(--vg-heading-rule) !important;
+}

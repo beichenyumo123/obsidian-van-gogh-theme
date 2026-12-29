@@ -1,0 +1,206 @@
+/* --------------------------------------------------------------------------
+   Lively Micro-Interactions & Accessibility Safeguards
+   Apple Design principles: instant pointer-down feedback, spring easing,
+   vibrancy over glass, and reduced-motion / transparency / contrast support.
+   Pattern adapted from AnuPpuccin Features/lively-interactions.scss.
+   -------------------------------------------------------------------------- */
+@use "../Core/squircle" as *;
+
+/* Reading View & Live Preview Hover Line Micro-Highlight
+   Lightweight background-only highlight (no :has(), no squircle mask, no
+   transition flash) so fast scrolling under a stationary pointer stays silky. */
+body:not(.vg-disable-hover-line) {
+  .markdown-rendered :is(p, li, blockquote > p):hover {
+    background-color: var(--vg-line-hover-bg);
+    border-radius: 6px;
+  }
+
+  .markdown-source-view.mod-cm6 .cm-line:not(.cm-active):not([class*="HyperMD-codeblock"]):not(.HyperMD-table-row):hover {
+    background-color: var(--vg-line-hover-bg);
+    border-radius: 6px;
+  }
+
+  .markdown-source-view.mod-cm6 .cm-embed-block.cm-table-widget:hover,
+  .markdown-source-view.mod-cm6 .cm-table-widget .cm-line:not(.cm-active):hover {
+    background-color: transparent;
+  }
+}
+
+/* Optional transient fade-out so parked pointers don't mimic a second active line */
+body.vg-hover-line-fade:not(.vg-disable-hover-line) .markdown-source-view.mod-cm6 .cm-line:not(.cm-active):not([class*="HyperMD-codeblock"]):not(.HyperMD-table-row):hover {
+  animation: vg-hover-line-fade 1.8s ease-out forwards;
+}
+
+@keyframes vg-hover-line-fade {
+  0%, 55% {
+    background-color: var(--vg-line-hover-bg);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Physics-based micro-interactions (disable via Style Settings) */
+body:not(.vg-disable-spring-motion) {
+  /* Tactile sidebar items */
+  .nav-file-title,
+  .nav-folder-title,
+  .tree-item-self {
+    transition: transform var(--vg-anim-fast) var(--vg-ease-spring),
+                background-color var(--vg-anim-fast) ease,
+                color var(--vg-anim-fast) ease;
+
+    &:active {
+      transform: translateX(1px) scale(0.985);
+    }
+  }
+
+  /* Smooth collapse indicator rotation */
+  .collapse-indicator svg,
+  .callout-fold svg,
+  .nav-folder-collapse-indicator svg {
+    transition: transform var(--vg-anim-normal) var(--vg-ease-spring),
+                opacity var(--vg-anim-fast) ease;
+  }
+
+  /* Floating tag pills */
+  a.tag {
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: 0.015em;
+    transition: transform var(--vg-anim-fast) var(--vg-ease-spring),
+                box-shadow var(--vg-anim-fast) var(--vg-ease-spring),
+                background-color var(--vg-anim-fast) ease;
+
+    &:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--interactive-accent) 28%, transparent);
+    }
+
+    &:active {
+      transform: translateY(0) scale(0.96);
+    }
+  }
+
+  /* Spring checkboxes */
+  .task-list-item-checkbox {
+    transition: transform 190ms var(--vg-ease-bounce),
+                background-color 140ms ease,
+                border-color 140ms ease,
+                box-shadow 180ms ease;
+
+    &:hover {
+      transform: scale(1.14);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--interactive-accent) 32%, transparent);
+    }
+
+    &:active {
+      transform: scale(0.88);
+    }
+  }
+
+  /* Sliding underline for internal wikilinks */
+  .cm-hmd-internal-link,
+  .markdown-rendered .internal-link {
+    text-decoration: none !important;
+    background-image: linear-gradient(var(--link-color), var(--link-color));
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1.5px;
+    transition: background-size 220ms var(--vg-ease-spring), color 140ms ease;
+
+    &:hover {
+      background-size: 100% 1.5px;
+    }
+  }
+
+  /* Instant pointer-down press feedback on buttons & icons */
+  .clickable-icon,
+  button:not(.clickable-icon) {
+    transition: transform var(--vg-anim-fast) var(--vg-ease-spring),
+                background-color var(--vg-anim-fast) ease,
+                box-shadow var(--vg-anim-fast) ease,
+                filter var(--vg-anim-fast) ease;
+
+    &:active {
+      transform: scale(0.94);
+    }
+  }
+}
+
+/* Reduced motion: gentle opacity cross-fade only, no transforms/springs */
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .prompt,
+  .menu,
+  .popover.hover-popover,
+  .suggestion-container,
+  .status-bar,
+  .nav-file-title,
+  .nav-folder-title,
+  .tree-item-self,
+  a.tag,
+  .task-list-item-checkbox,
+  .clickable-icon,
+  button {
+    transition: opacity 180ms ease, background-color 180ms ease !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  @starting-style {
+    .modal,
+    .prompt,
+    .menu,
+    .popover.hover-popover,
+    .suggestion-container {
+      transform: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+}
+
+/* Reduced transparency: frostier, solid surfaces without backdrop blur */
+@media (prefers-reduced-transparency: reduce) {
+  .workspace-split.mod-left-split .workspace-tabs,
+  .workspace-split.mod-right-split .workspace-tabs,
+  .workspace-ribbon:not(.is-collapsed) {
+    background-color: var(--background-secondary) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .workspace-split.mod-root .workspace-tabs,
+  .empty-state-container {
+    background-color: var(--background-primary) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .modal,
+  .prompt,
+  .menu,
+  .popover.hover-popover,
+  .suggestion-container,
+  .status-bar {
+    background-color: var(--modal-background) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Increased contrast: crisp defined borders */
+@media (prefers-contrast: more) {
+  .workspace-tabs,
+  .modal,
+  .prompt,
+  .menu,
+  .callout,
+  .table-wrapper {
+    border: 1.5px solid var(--text-muted) !important;
+  }
+
+  .workspace-split.mod-root .workspace-tabs {
+    background-color: var(--background-primary) !important;
+  }
+}

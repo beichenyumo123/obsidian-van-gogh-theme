@@ -1,0 +1,127 @@
+/* --------------------------------------------------------------------------
+   Van Gogh Curated Callout Color Palettes
+   Stored as raw R, G, B triplets so BOTH Obsidian core rgba(var(--callout-color), a)
+   AND modern color-mix(in srgb, rgb(var(--callout-color)) ..., transparent) work!
+   -------------------------------------------------------------------------- */
+
+/* Light Mode — 《麦田群鸦》 mineral & ochre earth pigments */
+body.theme-light:not(.vg-disable-callout-colors) .callout:not([data-callout-metadata*="revert"]) {
+  &[data-callout="note"],
+  &[data-callout="abstract"],
+  &[data-callout="summary"],
+  &[data-callout="tldr"],
+  &[data-callout="seealso"] {
+    --callout-color: 41, 98, 148;    /* 普鲁士晴空蓝 #296294 */
+  }
+
+  &[data-callout="info"],
+  &[data-callout="todo"] {
+    --callout-color: 29, 108, 124;   /* 矿物青蓝 #1D6C7C */
+  }
+
+  &[data-callout="tip"],
+  &[data-callout="hint"],
+  &[data-callout="important"] {
+    --callout-color: 44, 124, 104;   /* 鼠尾草海青 #2C7C68 */
+  }
+
+  &[data-callout="success"],
+  &[data-callout="check"],
+  &[data-callout="done"] {
+    --callout-color: 60, 122, 72;    /* 柏树苔绿 #3C7A48 */
+  }
+
+  &[data-callout="question"],
+  &[data-callout="help"],
+  &[data-callout="faq"] {
+    --callout-color: 120, 84, 152;   /* 暮色鸢尾紫 #785498 */
+  }
+
+  &[data-callout="warning"],
+  &[data-callout="caution"],
+  &[data-callout="attention"] {
+    --callout-color: 186, 114, 24;   /* 奥维尔琥珀 #BA7218 */
+  }
+
+  &[data-callout="failure"],
+  &[data-callout="fail"],
+  &[data-callout="missing"] {
+    --callout-color: 168, 72, 68;    /* 赭石豆沙红 #A84844 */
+  }
+
+  &[data-callout="danger"],
+  &[data-callout="error"],
+  &[data-callout="bug"] {
+    --callout-color: 179, 46, 46;    /* 茜草绯红 #B32E2E */
+  }
+
+  &[data-callout="example"] {
+    --callout-color: 106, 73, 158;   /* 典雅紫藤 #6A499E */
+  }
+
+  &[data-callout="quote"],
+  &[data-callout="cite"] {
+    --callout-color: 112, 92, 68;    /* 暖棕胡桃 #705C44 */
+  }
+}
+
+/* Dark Mode — 《星月夜》 luminous starry pigments */
+body.theme-dark:not(.vg-disable-callout-colors) .callout:not([data-callout-metadata*="revert"]) {
+  &[data-callout="note"],
+  &[data-callout="abstract"],
+  &[data-callout="summary"],
+  &[data-callout="tldr"],
+  &[data-callout="seealso"] {
+    --callout-color: 123, 174, 247;  /* 星夜天蓝 #7BAEF7 */
+  }
+
+  &[data-callout="info"],
+  &[data-callout="todo"] {
+    --callout-color: 122, 212, 220;  /* 旋涡青蓝 #7AD4DC */
+  }
+
+  &[data-callout="tip"],
+  &[data-callout="hint"],
+  &[data-callout="important"] {
+    --callout-color: 100, 201, 164;  /* 星辉薄荷 #64C9A4 */
+  }
+
+  &[data-callout="success"],
+  &[data-callout="check"],
+  &[data-callout="done"] {
+    --callout-color: 124, 206, 146;  /* 月光嫩绿 #7CCE92 */
+  }
+
+  &[data-callout="question"],
+  &[data-callout="help"],
+  &[data-callout="faq"] {
+    --callout-color: 178, 146, 235;  /* 暮空紫罗兰 #B292EB */
+  }
+
+  &[data-callout="warning"],
+  &[data-callout="caution"],
+  &[data-callout="attention"] {
+    --callout-color: 233, 188, 66;   /* 奥维尔麦金 #E9BC42 */
+  }
+
+  &[data-callout="failure"],
+  &[data-callout="fail"],
+  &[data-callout="missing"] {
+    --callout-color: 240, 147, 86;   /* 琥珀晚霞 #F09356 */
+  }
+
+  &[data-callout="danger"],
+  &[data-callout="error"],
+  &[data-callout="bug"] {
+    --callout-color: 250, 148, 148;  /* 珊瑚绛红 #FA9494 */
+  }
+
+  &[data-callout="example"] {
+    --callout-color: 168, 152, 232;  /* 丁香星雾 #A898E8 */
+  }
+
+  &[data-callout="quote"],
+  &[data-callout="cite"] {
+    --callout-color: 152, 166, 196;  /* 银蓝月灰 #98A6C4 */
+  }
+}

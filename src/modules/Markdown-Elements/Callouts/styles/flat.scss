@@ -1,0 +1,101 @@
+/* --------------------------------------------------------------------------
+   Callout Style: Flat + Shared Border / Radius / Per-Callout Metadata
+   Pattern adapted from AnuPpuccin Callouts/styles/flat.scss.
+   Metadata tags: |flat |border |border-1..4 |no-border |square |radius-0..24 |accent-border
+   -------------------------------------------------------------------------- */
+@use "../../../Core/squircle" as *;
+
+.callout:not([data-callout-metadata*="revert"]) {
+  --vg-callout-border-color: color-mix(
+    in srgb,
+    rgb(var(--callout-color)) calc((var(--vg-callout-border-opacity, 0.22) + var(--vg-callout-border-boost, 0)) * 100%),
+    transparent
+  );
+}
+
+/* Global border opt-in */
+body.vg-callout-border {
+  --vg-callout-card-border-enabled: 1;
+}
+
+/* Flat style */
+body.vg-callout-flat .callout:not(
+  [data-callout-metadata*="revert"],
+  [data-callout-metadata*="card"],
+  [data-callout-metadata*="floating-card"],
+  [data-callout-metadata*="minimal-float"],
+  [data-callout-metadata*="sleek"],
+  [data-callout-metadata*="block"],
+  [data-callout="blank-container"],
+  [data-callout="multi-column"]
+),
+.callout[data-callout-metadata~="flat"]:not(
+  [data-callout-metadata*="revert"],
+  [data-callout="blank-container"],
+  [data-callout="multi-column"]
+) {
+  --callout-padding: 0;
+  --vg-callout-shadow: none;
+  background-color: color-mix(in srgb, rgb(var(--callout-color)) 3.5%, transparent);
+  border-style: solid;
+  border-width: var(--vg-callout-border-width, 1px);
+  border-color: var(--vg-callout-border-color);
+  box-shadow: none !important;
+  border-radius: var(--vg-callout-radius, var(--callout-radius, 12px));
+  @include vg-squircle;
+  overflow: hidden;
+
+  > .callout-title {
+    padding: 10px 14px 6px 14px;
+    background-color: transparent;
+    border-bottom: none;
+  }
+
+  > .callout-content {
+    padding: 2px 14px 12px 14px;
+    background-color: transparent;
+  }
+}
+
+/* Opt-in border modifier */
+body.vg-callout-border .callout:not(
+  [data-callout-metadata*="revert"],
+  [data-callout="blank-container"],
+  [data-callout="multi-column"]
+),
+.callout[data-callout-metadata*="border"]:not(
+  [data-callout-metadata*="no-border"],
+  [data-callout-metadata*="revert"],
+  [data-callout="blank-container"],
+  [data-callout="multi-column"]
+) {
+  --vg-callout-card-border-enabled: 1;
+  border-style: solid;
+  border-width: var(--vg-callout-border-width, 1px);
+  border-color: var(--vg-callout-border-color);
+}
+
+.callout[data-callout-metadata~="no-border"] {
+  --vg-callout-card-border-enabled: 0;
+  border-width: 0 !important;
+}
+
+.callout[data-callout-metadata~="accent-border"] {
+  --vg-callout-border-color: rgb(var(--callout-color));
+}
+
+@each $width in 1, 2, 3, 4 {
+  .callout[data-callout-metadata~="border-#{$width}"] {
+    --vg-callout-border-width: #{$width}px;
+  }
+}
+
+@each $radius in 0, 4, 8, 12, 16, 24 {
+  .callout[data-callout-metadata~="radius-#{$radius}"] {
+    --vg-callout-radius: #{$radius}px;
+  }
+}
+
+.callout[data-callout-metadata~="square"] {
+  --vg-callout-radius: 0px;
+}

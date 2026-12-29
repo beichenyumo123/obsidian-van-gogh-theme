@@ -1,0 +1,40 @@
+/* --------------------------------------------------------------------------
+   Floating Frosted Status Bar Pill + Optional Auto-Hide Drawer
+   (Auto-hide pattern inspired by AnuPpuccin floating-status-bar.scss)
+   -------------------------------------------------------------------------- */
+@use "../Core/squircle" as *;
+
+.status-bar {
+  bottom: calc(var(--vg-card-gap, 8px) + 4px) !important;
+  right: calc(var(--vg-card-gap, 8px) + 6px) !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  @include vg-squircle;
+  border: none !important;
+  background-color: var(--status-bar-background) !important;
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  box-shadow: var(--vg-card-rim), var(--vg-pill-shadow) !important;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Auto-hide mode: slides cleanly off the right edge until hovered */
+body.vg-status-bar-autohide .status-bar {
+  transform: translateX(calc(100% + 12px));
+  transition: transform 280ms var(--vg-ease-spring) 120ms;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    bottom: -8px;
+    width: 44px;
+    height: calc(100% + 16px);
+  }
+
+  &:hover {
+    transform: translateX(0);
+    transition: transform 240ms var(--vg-ease-spring) 0ms;
+  }
+}

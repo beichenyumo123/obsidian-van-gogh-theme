@@ -1,0 +1,14 @@
+/* ============================================================================
+   Van Gogh v2.1.0 — Obsidian Floating Card Theme
+   Ported from AgyTheme vangogh (Dark: 《星月夜》1889 / Light: 《麦田群鸦》1890)
+   Modular architecture & callout / table / card / typography patterns inspired
+   by AnuPpuccin (GPL-3.0, AnubisNekhet).
+   Crafted with fluid motion, continuous curvature & optical typography.
+   ============================================================================ */
+
+@use "modules/Core/index" as core;
+@use "modules/Base/index" as base;
+@use "modules/Workspace/index" as workspace;
+@use "modules/Markdown-Elements/index" as markdown;
+@use "modules/Features/index" as features;
+@use "modules/Integrations/index" as integrations;
